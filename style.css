@@ -100,6 +100,12 @@ button:not(:disabled):active, button:not(:disabled).tap {
     box-shadow: -1px 1px 2px rgba(0,0,0,0.15);
 }
 
+/* 選択中のボタンはhover状態でも影を付けない */
+button:not(:disabled).selected,
+button:not(:disabled).sub_selected {
+    box-shadow: none;
+}
+
 #cursorLabel,
 #cursorLabel2,
 #cursorLabel3 {
@@ -652,7 +658,7 @@ button:not(:disabled):active, button:not(:disabled).tap {
     margin-bottom: 20px;
     background: #fff;
     display: grid;
-    grid-template-columns: (4, 1fr)!important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     gap: 8px;
     max-height: 240px;
     overflow-y: auto;
