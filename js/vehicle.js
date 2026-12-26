@@ -468,7 +468,7 @@ async function startVehicle() {
             const destinationCategory = getCategory("destination");
 
             // 通常表示で日本語データが null の行先はランダム候補から除外する。
-            const eligibleGroups = destinationCategory.groups
+            const eligibleGroups = (destinationCategory.groups || [])
                 .map(group => ({
                     ...group,
                     items: group.items.filter(item => item.view?.normal?.ja?.data != null)
