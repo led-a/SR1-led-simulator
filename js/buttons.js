@@ -1772,7 +1772,7 @@ function createLineButtons() {
     normalBtn.addEventListener ("click", () => {
         setSelected(container, normalBtn);
         if (lineId === null) {
-            btn.classList.add("selected");
+            normalBtn.classList.add("selected");
         }
         lineId = null;
         clickTypeBtn = false;
@@ -1908,9 +1908,8 @@ function createLineButtons() {
 function setSelected(container, button) {
     if (!container || !button) return;
 
-    container.querySelectorAll("button").forEach(b => {
-        b.classList.remove("selected", "sub_selected");
-    });
+    container.querySelectorAll("button")
+        .forEach(b => b.classList.remove("selected"));
     button.classList.add("selected");
 }
 
