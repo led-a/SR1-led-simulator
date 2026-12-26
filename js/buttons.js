@@ -43,10 +43,14 @@ function updateDestinationViewError(destinationId, nextId) {
         return;
     }
 
-    const isNextMissing = (nextId === null || scrollId === null);
+    const isScrollMode = scrollId !== null;
+    const isNextMissing = nextId === null && !isScrollMode;
     const missingType = isNextMissing ? normalMissing : smallMissing;
+
     if (missingType) {
-        const nextLabel = isNextMissing ? "次駅なし" : "次駅あり";
+        const nextLabel = isScrollMode
+            ? "スクロール"
+            : isNextMissing ? "次駅なし" : "次駅あり";
         error.hidden = false;
         error.textContent = `「${destinationName}」（${nextLabel}）の${missingType}はありません。`;
     } else {
