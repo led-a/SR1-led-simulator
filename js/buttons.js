@@ -444,6 +444,9 @@ function createTypeButtons() {
                     label === "回送" ||
                     label === "試運転" ||
                     label === "団体" ||
+                    label === "臨時" ||
+                    label === "急行" ||
+                    label === "特急" ||
                     label === "JR";
                 const isShiosai =
                     label === "特急しおさい" ||
@@ -2074,6 +2077,9 @@ function setupVehicleUI() {
         label === "回送" ||
         label === "試運転" ||
         label === "団体" ||
+        label === "臨時" ||
+        label === "急行" ||
+        label === "特急" ||
         label === "JR";
     const isShiosai =
         label === "特急しおさい" ||

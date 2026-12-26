@@ -1470,16 +1470,42 @@ function createStopStationsButtons() {
 
         btn.type = "button";
         btn.textContent = station.name;
+        if (btn.textContent === "上田" || btn.textContent === "長野") {
+            btn.classList.add("selected");
+        }
         btn.dataset.stationId = String(station.id);
         btn.classList.toggle("selected", isIncluded);
         btn.setAttribute("aria-pressed", String(isIncluded));
 
         btn.addEventListener("click", () => {
             station.include = !station.include;
+            updateScrollText();
             btn.classList.toggle("selected", station.include);
             btn.setAttribute("aria-pressed", String(station.include));
         });
 
         container.appendChild(btn);
     });
+}
+function updateScrollText() {
+    const stationsData = stopStationsData?.stopStations ?? [];
+
+    const includedStations = stationsData
+        .filter(station => station.include === true)
+        .map(station => station.name);
+
+    if (includedStations.length === 0) {
+        scrollText.value = "停車駅：";
+        return;
+    }
+
+    const lastStation = includedStations.pop();
+
+    if (includedStations.length === 0) {
+        scrollText.value =
+            `停車駅：終点　${lastStation}です。`;
+    } else {
+        scrollText.value =
+            `停車駅：${includedStations.join("、")}、終点　${lastStation}です。`;
+    }
 }
