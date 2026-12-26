@@ -2073,6 +2073,7 @@ function setupVehicleUI() {
     const carNumberButtons = document.querySelectorAll("#carNumberButtons button");
     const nextButtons = document.querySelectorAll("#nextModeButtons button");
     const informationButtons = document.querySelectorAll("#informationButtons button");
+    document.getElementById("scrollPreviewContainer").hidden = true;
     const isSpecialType =
         label === "回送" ||
         label === "試運転" ||

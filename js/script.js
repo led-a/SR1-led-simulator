@@ -1177,9 +1177,6 @@ scrollCheck?.addEventListener("change", () => {
     if (scrollCheck.checked) {
         setScrollContent.hidden = false;
         startScrollBtn.hidden = false;
-        scrollStatusLabel.hidden = false;
-        scrollPreview.hidden = false;
-        scrollPreviewLabel.hidden = false;
         setScrollTextColor();
     } else {
         setScrollContent.hidden = true;
