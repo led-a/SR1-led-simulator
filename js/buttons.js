@@ -1906,8 +1906,11 @@ function createLineButtons() {
     }
 }
 function setSelected(container, button) {
-    container.querySelectorAll("button")
-        .forEach(b => b.classList.remove("selected"));
+    if (!container || !button) return;
+
+    container.querySelectorAll("button").forEach(b => {
+        b.classList.remove("selected", "sub_selected");
+    });
     button.classList.add("selected");
 }
 
