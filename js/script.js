@@ -1152,6 +1152,7 @@ const scrollPreviewLabel = document.getElementById("scrollPreviewLabel");
 scrollText?.addEventListener("input", setScrollTextColor);
 
 function setScrollTextColor() {
+    document.getElementById("scrollPreviewContainer").hidden = false;
     scrollPreview.innerHTML = "";
 
     [...scrollText.value].forEach((char, index) => {
@@ -1442,10 +1443,12 @@ const showStopStations = document.getElementById("showStopStations");
 if (showStopStations) {
     showStopStations.addEventListener("click", () => {
         const stopStationsButton = document.getElementById("stopStationsButton");
+        const stopStationsLabel = document.getElementById("stopStationsLabel");
         if (!stopStationsButton) return;
 
         const isHidden = stopStationsButton.hidden;
         stopStationsButton.hidden = !isHidden;
+        stopStationsLabel.hidden = !isHidden;
         showStopStations.textContent = isHidden
             ? "▾ 停車駅選択ボタンを隠す"
             : "▸ 停車駅選択ボタンを表示";
@@ -1466,13 +1469,17 @@ function createStopStationsButtons() {
 
     stationsData.forEach(station => {
         const btn = document.createElement("button");
-        const isIncluded = station.include === true;
 
         btn.type = "button";
         btn.textContent = station.name;
-        if (btn.textContent === "上田" || btn.textContent === "長野") {
-            btn.classList.add("selected");
-        }
+
+        const isIncluded =
+            station.include === true ||
+            station.name === "上田" ||
+            station.name === "長野";
+
+        station.include = isIncluded;
+
         btn.dataset.stationId = String(station.id);
         btn.classList.toggle("selected", isIncluded);
         btn.setAttribute("aria-pressed", String(isIncluded));
@@ -1488,6 +1495,7 @@ function createStopStationsButtons() {
     });
 }
 function updateScrollText() {
+    document.getElementById("scrollPreviewContainer").hidden = true;
     const stationsData = stopStationsData?.stopStations ?? [];
 
     const includedStations = stationsData

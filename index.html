@@ -130,12 +130,15 @@
 							<div id="stopStations">
 								<button id="showStopStations">▸ 停車駅選択ボタンを表示</button>
 								<div id="stopStationsButton" hidden></div>
+								<label id="stopStationsLabel" hidden>停車駅を選択すると手入力した文章は消えます。</label>
 							</div>
 							<textarea id="scrollText"></textarea>
 						</div>
-						<h2 id="scrollStatusLabel" hidden>スクロール文字対応状況</h2>
-						<div id="scrollPreview" hidden></div>
-						<h3 id="scrollPreviewLabel" hidden><span style="color: red; font-weight: bold;">赤文字</span>：未対応　黒文字：対応</h3>
+						<div id="scrollPreviewContainer">
+							<h2 id="scrollStatusLabel" hidden>スクロール文字対応状況</h2>
+							<div id="scrollPreview" hidden></div>
+							<h3 id="scrollPreviewLabel" hidden><span style="color: red; font-weight: bold;">赤文字</span>：未対応　黒文字：対応</h3>
+						</div>
 						<button id="startScrollBtn" hidden>スクロール更新</button>
 					</div>
 

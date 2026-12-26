@@ -686,3 +686,6 @@ button:not(#showStopStations).sub_selected {
         width: 100%!important;
     }
 }
+#stopStationsLabel {
+    color: red;
+}
