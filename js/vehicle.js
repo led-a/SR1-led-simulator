@@ -72,7 +72,7 @@ async function selectVehicle(vehicle) {
             }
 
             if (config.hasScroll) {
-                await loadVehicles();
+                await loadStopStations();
             }
 
             await startVehicle();

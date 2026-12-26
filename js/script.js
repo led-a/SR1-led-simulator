@@ -1449,7 +1449,7 @@ function createStopStationsButtons() {
     stationsData.forEach(station => {
         const btn = document.createElement("button");
         const stopStationsButton = document.getElementById("stopStationsButton");
-        btn.textContent = stationsData.name;
+        btn.textContent = station.name;
         stopStationsButton.appendChild(btn);
     })
 };
