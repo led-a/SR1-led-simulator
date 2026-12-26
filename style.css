@@ -152,13 +152,15 @@ button:not(:disabled).sub_selected {
     overflow-y: auto;
 }
 
-.buttonGroup button.selected {
+button:not(#showStopStations).selected {
     background: #0078d7;
     color: white;
+    box-shadow: none;
 }
-.buttonGroup button.sub_selected {
+button:not(#showStopStations).sub_selected {
     background: #658aa89d;
     color: white;
+    box-shadow: none;
 }
 
 .groupHeader {
