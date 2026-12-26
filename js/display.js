@@ -2068,6 +2068,7 @@ function startScroll() {
     lastScrollTime = null;
 
     scrollId = true;
+    updateDestinationViewError(destinationId, nextId);
     if (destinationCycleActive && destinationCyclePhase === "scroll") {
         startDestinationCycleSmallSwitch();
         informationMode = "destination";
@@ -2182,6 +2183,7 @@ function stopScroll() {
     }
 
     scrollId = null;
+    updateDestinationViewError(destinationId, nextId);
     clickStartScrollBtn = false;
     lastScrollTime = null;
 }
