@@ -1415,41 +1415,71 @@ informationButtons.addEventListener("mouseleave", () => {
 });
 
 function setButtonDisabled(btn, disabled, message = "") {
-    const cursorLabel = document.getElementById("cursorLabel");
+    if (!btn) return;
+
+    btn.disabled = Boolean(disabled);
+    btn.dataset.disabledMessage = disabled ? message : "";
+
+    // ツールチップ用イベントは一度だけ登録し、現在のdisabled状態を参照する。
+    if (btn.dataset.disabledTooltipInitialized === "true") return;
+    btn.dataset.disabledTooltipInitialized = "true";
 
     btn.addEventListener("mouseenter", () => {
-        cursorLabel.textContent = disabled ? message : "";
+        const cursorLabel = document.getElementById("cursorLabel");
+        if (!cursorLabel) return;
+        cursorLabel.textContent = btn.disabled
+            ? (btn.dataset.disabledMessage || "")
+            : "";
     });
 
     btn.addEventListener("mouseleave", () => {
-        cursorLabel.textContent = "";
+        const cursorLabel = document.getElementById("cursorLabel");
+        if (cursorLabel) cursorLabel.textContent = "";
     });
 }
 
 const showStopStations = document.getElementById("showStopStations");
-showStopStations.addEventListener("click", () => {
-    const stopStationsButton = document.getElementById("stopStationsButton");
-    if (stopStationsButton.hidden === true) {
-        stopStationsButton.hidden = false;
-        showStopStations.textContent = "▾ 停車駅選択ボタンを隠す";
+if (showStopStations) {
+    showStopStations.addEventListener("click", () => {
+        const stopStationsButton = document.getElementById("stopStationsButton");
+        if (!stopStationsButton) return;
+
+        const isHidden = stopStationsButton.hidden;
+        stopStationsButton.hidden = !isHidden;
+        showStopStations.textContent = isHidden
+            ? "▾ 停車駅選択ボタンを隠す"
+            : "▸ 停車駅選択ボタンを表示";
+
         if (window.matchMedia("(min-width: 768px)").matches) {
-            showStopStations.style.width = "48vw";
+            showStopStations.style.width = isHidden ? "48vw" : "50px";
         }
-    } else {
-        stopStationsButton.hidden = true;
-        showStopStations.textContent = "▸ 停車駅選択ボタンを表示";
-        if (window.matchMedia("(min-width: 768px)").matches) {
-            showStopStations.style.width = "50px";
-        }
-    }
-})
+    });
+}
 
 function createStopStationsButtons() {
-    const stationsData = stopStationsData.stopStations;
+    const container = document.getElementById("stopStationsButton");
+    const stationsData = stopStationsData?.stopStations;
+
+    if (!container || !Array.isArray(stationsData)) return;
+
+    container.innerHTML = "";
+
     stationsData.forEach(station => {
         const btn = document.createElement("button");
-        const stopStationsButton = document.getElementById("stopStationsButton");
+        const isIncluded = station.include === true;
+
+        btn.type = "button";
         btn.textContent = station.name;
-        stopStationsButton.appendChild(btn);
-    })
-};
+        btn.dataset.stationId = String(station.id);
+        btn.classList.toggle("selected", isIncluded);
+        btn.setAttribute("aria-pressed", String(isIncluded));
+
+        btn.addEventListener("click", () => {
+            station.include = !station.include;
+            btn.classList.toggle("selected", station.include);
+            btn.setAttribute("aria-pressed", String(station.include));
+        });
+
+        container.appendChild(btn);
+    });
+}
