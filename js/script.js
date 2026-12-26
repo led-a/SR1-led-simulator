@@ -1177,7 +1177,6 @@ scrollCheck?.addEventListener("change", () => {
     if (scrollCheck.checked) {
         setScrollContent.hidden = false;
         startScrollBtn.hidden = false;
-        setScrollTextColor();
     } else {
         setScrollContent.hidden = true;
         startScrollBtn.hidden = true;
@@ -1209,7 +1208,6 @@ scrollCheck?.addEventListener("change", () => {
         destinationCycleSmallMode = "destination";
 
         startRenderLoop();
-        setScrollTextColor();
     }
 });
 
