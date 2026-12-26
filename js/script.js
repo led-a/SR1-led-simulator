@@ -1425,3 +1425,31 @@ function setButtonDisabled(btn, disabled, message = "") {
         cursorLabel.textContent = "";
     });
 }
+
+const showStopStations = document.getElementById("showStopStations");
+showStopStations.addEventListener("click", () => {
+    const stopStationsButton = document.getElementById("stopStationsButton");
+    if (stopStationsButton.hidden === true) {
+        stopStationsButton.hidden = false;
+        showStopStations.textContent = "▾ 停車駅選択ボタンを隠す";
+        if (window.matchMedia("(min-width: 768px)").matches) {
+            showStopStations.style.width = "48vw";
+        }
+    } else {
+        stopStationsButton.hidden = true;
+        showStopStations.textContent = "▸ 停車駅選択ボタンを表示";
+        if (window.matchMedia("(min-width: 768px)").matches) {
+            showStopStations.style.width = "50px";
+        }
+    }
+})
+
+function createStopStationsButtons() {
+    const stationsData = stopStationsData.stopStations;
+    stationsData.forEach(station => {
+        const btn = document.createElement("button");
+        const stopStationsButton = document.getElementById("stopStationsButton");
+        btn.textContent = stationsData.name;
+        stopStationsButton.appendChild(btn);
+    })
+};

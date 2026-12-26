@@ -9,6 +9,7 @@
             "vehicles/sr1/icons/icon2.png"
         ],
         "site": "vehicles/sr1/site.json",
-        "font": "fonts/font_E233.json"
+        "font": "fonts/font_E233.json",
+        "stopStations": "vehicles/sr1/stopstations.json"
     }
 ]

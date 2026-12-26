@@ -2053,6 +2053,7 @@ function setupVehicleUI() {
     }
     if (config.hasScroll) {
         document.getElementById("scroll").hidden = false;
+        createStopStationsButtons();
     } else {
         document.getElementById("scroll").hidden = true;
     }

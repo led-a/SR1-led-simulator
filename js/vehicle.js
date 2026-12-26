@@ -71,6 +71,10 @@ async function selectVehicle(vehicle) {
                 await loadFont();
             }
 
+            if (config.hasScroll) {
+                await loadVehicles();
+            }
+
             await startVehicle();
 
             if (typeof setExplanation === "function") {
@@ -820,4 +824,9 @@ async function loadLed() {
 async function loadFont() {
     const response = await fetch(selectedVehicle.font);
     fontData = await response.json();
+}
+
+async function loadStopStations() {
+    const response = await fetch(selectedVehicle.stopStations);
+    stopStationsData = await response.json();
 }
