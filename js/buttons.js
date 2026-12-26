@@ -43,7 +43,7 @@ function updateDestinationViewError(destinationId, nextId) {
         return;
     }
 
-    const isNextMissing = nextId === null;
+    const isNextMissing = (nextId === null || scrollId === null);
     const missingType = isNextMissing ? normalMissing : smallMissing;
     if (missingType) {
         const nextLabel = isNextMissing ? "次駅なし" : "次駅あり";

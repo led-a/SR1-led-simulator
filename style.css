@@ -300,16 +300,18 @@ button:not(:disabled):active, button:not(:disabled).tap {
     }
 }
 
-/* 参考サイト */
 #referenceSite {
-    display: grid;
-    gap: 8px;
-    margin-top: 20px;
-    padding: 10px;
-    color: #222;
-    background: #fff;
-    border: 1px solid #9a9a9a;
+    border: 2px solid #9a9a9a;
     border-radius: 8px;
+    padding:5px;
+    margin-top: 15px;
+    margin-bottom: 0px;
+    background: #fff;
+    display: grid;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-height: 240px;
+    overflow-y: auto;
 }
 
 #referenceSite h2 {
@@ -581,4 +583,35 @@ button:not(:disabled):active, button:not(:disabled).tap {
 #explanation h2 {
     margin-top: 0px!important;
     margin-bottom: 5px!important;
+}
+
+#scroll {
+    border: 2px solid #9a9a9a;
+    padding: 10px;
+    border-radius: 8px;
+    padding:5px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    background: #fff;
+    display: grid;
+    flex-wrap: wrap;
+    gap: 8px;
+    overflow-y: auto;
+}
+
+#scroll span {
+    margin: 0px!important;
+}
+
+#startScrollBtn {
+    margin: 0px!important;
+}
+
+#startScrollBtn {
+    background: #0078d7;
+    color: white;
+}
+
+#scrollText {
+    min-height: 100px;
 }
