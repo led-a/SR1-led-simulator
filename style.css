@@ -64,7 +64,7 @@ aside {
     gap: 8px;
 }
 
-button {
+button:not(#showStopStations) {
     width: 100%;
     display: flex;
     align-items: center;
@@ -613,5 +613,24 @@ button:not(:disabled):active, button:not(:disabled).tap {
 }
 
 #scrollText {
+    width: 100%;
     min-height: 100px;
+}
+
+#setScrollContent {
+    display: flex;
+    gap: 8px;
+}
+
+#showStopStations {
+    padding: 11.5px;
+    margin-top: 8px;
+    margin-bottom: 4px;
+    background: rgb(227, 225, 225);
+    color: black;
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 18px;
+    transition: 0.05s;
 }
