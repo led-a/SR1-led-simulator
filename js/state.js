@@ -1,4 +1,5 @@
 let jsonData = null;
+let stopStationsData = null;
 
 let typeId = null;
 let destinationId = null;
