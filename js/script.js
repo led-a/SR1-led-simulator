@@ -1142,6 +1142,7 @@ tittle?.addEventListener("pointerup", () => {
 });
 
 const scrollCheck = document.getElementById("scrollCheck");
+const setScrollContent = document.getElementById("setScrollContent");
 const scrollText = document.getElementById("scrollText");
 const startScrollBtn = document.getElementById("startScrollBtn");
 const scrollPreview = document.getElementById("scrollPreview");
@@ -1173,14 +1174,14 @@ function setScrollTextColor() {
 
 scrollCheck?.addEventListener("change", () => {
     if (scrollCheck.checked) {
-        scrollText.hidden = false;
+        setScrollContent.hidden = false;
         startScrollBtn.hidden = false;
         scrollStatusLabel.hidden = false;
         scrollPreview.hidden = false;
         scrollPreviewLabel.hidden = false;
         setScrollTextColor();
     } else {
-        scrollText.hidden = true;
+        setScrollContent.hidden = true;
         startScrollBtn.hidden = true;
         scrollStatusLabel.hidden = true;
         scrollPreview.hidden = true;
