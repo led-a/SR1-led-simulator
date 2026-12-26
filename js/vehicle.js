@@ -474,7 +474,11 @@ async function startVehicle() {
                     items: group.items.filter(item => item.view?.normal?.ja?.data != null)
                 }))
                 .filter(group => group.items.length > 0);
-            const eligibleItems = eligibleGroups.flatMap(group => group.items);
+            const eligibleItems = config.destinationDistinction
+                ? eligibleGroups.flatMap(group => group.items)
+                : (destinationCategory.items || []).filter(
+                    item => item.view?.normal?.ja?.data != null
+                );
 
             if (config.destinationDistinction) {
                 const randomIndexGroups = Math.floor(Math.random() * eligibleGroups.length);
